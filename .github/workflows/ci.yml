@@ -39,7 +39,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    uses: JonomaIT/pipelines/.github/workflows/deploy-app.yml@v2.13.2
+    uses: JonomaIT/pipelines/.github/workflows/deploy-app.yml@v2.13.3
     with:
       environment: production
       destroy: ${{ inputs.destroy || false }}
