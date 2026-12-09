@@ -27,9 +27,9 @@
   "screenshots": [
     {
       "src": "/draleticiapenin-foto.jpeg",
-      "sizes": "1280x720",
+      "sizes": "1080x1441",
       "type": "image/jpeg",
-      "platform": "wide",
+      "form_factor": "narrow",
       "label": "Dra. Letícia Penin - Página inicial"
     }
   ]
