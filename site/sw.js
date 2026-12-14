@@ -1,9 +1,10 @@
 // Network-first: sempre tenta a versão nova; o cache só serve offline.
 // Ao mudar a lista abaixo, suba a versão (o cache antigo é apagado na ativação).
-const CACHE_NAME = 'dra-leticia-v3.0.1'
+const CACHE_NAME = 'dra-leticia-v4.1.1'
 const PRECACHE = [
   '/',
   '/index.html',
+  '/favicon.svg',
   '/css/tokens.css',
   '/css/base.css',
   '/css/components.css',
@@ -14,10 +15,12 @@ const PRECACHE = [
   '/fonts/dm-sans-latin-400-normal.woff2',
   '/fonts/dm-sans-latin-500-normal.woff2',
   '/fonts/dm-sans-latin-700-normal.woff2',
-  '/fonts/poppins-latin-600-normal.woff2',
-  '/fonts/poppins-latin-700-normal.woff2',
+  '/fonts/cormorant-garamond-latin-500-normal.woff2',
+  '/fonts/cormorant-garamond-latin-500-italic.woff2',
+  '/fonts/cormorant-garamond-latin-600-normal.woff2',
   '/img/hero-480.webp',
   '/img/hero-800.webp',
+  '/img/hero-1080.webp',
   '/img/about-poster-800.webp',
 ]
 

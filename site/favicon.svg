@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Flor da Dra. Letícia (aguarda a aprovação dela como logo definitivo) -->
+  <rect width="64" height="64" rx="14" fill="#2b2320"/>
+  <g fill="none" stroke="#d4b77f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(12.5 5) scale(0.45)">
+    <g transform="translate(42 36)">
+      <ellipse cy="-19" rx="6" ry="12"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(45)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(90)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(135)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(180)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(225)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(270)"/>
+      <ellipse cy="-19" rx="6" ry="12" transform="rotate(315)"/>
+      <circle r="5"/>
+    </g>
+    <path d="M42 67c-1 14 1 28 6 40M43 84c-8-7-13-8-17-6 2 7 7 10 18 11"/>
+  </g>
+</svg>

@@ -3,83 +3,389 @@
    próprios). A aparência das peças vem de components.css.
    ============================================================= */
 
-/* ------ Início ------------------- */
+/* ------ Início: cartão escuro com a foto ------------------- */
 #home {
-  padding-top: calc(var(--header-height) + clamp(2.5rem, 1rem + 5vw, 5rem));
-  background:
-    radial-gradient(60rem 40rem at 85% -10%, var(--surface-tint), transparent 60%),
-    var(--surface);
+  padding-top: calc(var(--header-height) + var(--space-2));
+  padding-bottom: 0;
+}
+
+.hero {
+  position: relative;
+  display: grid;
   overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(40rem 30rem at 0% 100%, rgb(176 137 74 / 0.16), transparent 70%),
+    var(--surface-dark);
+  color: var(--text-on-dark-muted);
+  isolation: isolate;
 }
 
-#home .text {
-  text-align: center;
+.hero__media {
+  position: relative;
+  height: clamp(22rem, 95vw, 30rem);
 }
 
-#home .lead {
-  margin-inline: auto;
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
-#home .actions,
-#home .trust {
-  justify-content: center;
+/* No celular a foto se funde com o fundo escuro embaixo; no computador, à esquerda */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--surface-dark) 0%, rgb(43 35 32 / 0) 45%);
+}
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 0 var(--space-6) var(--space-12);
+  margin-top: calc(-1 * var(--space-10));
+}
+
+.hero h1 {
+  color: var(--text-on-dark);
+  font-size: var(--text-3xl);
+}
+
+.hero h1 em {
+  color: var(--accent-on-dark);
+}
+
+.hero .lead {
+  max-width: 34rem;
+  color: var(--text-on-dark-muted);
+}
+
+.hero .actions {
   margin-top: var(--space-8);
 }
 
-#home .trust {
-  margin-top: var(--space-6);
+.hero__proof {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+}
+
+.hero__proof i {
+  color: var(--accent-on-dark);
+}
+
+/* Flor grande e discreta no fundo escuro */
+.hero__flower {
+  position: absolute;
+  z-index: -1;
+  right: -2rem;
+  bottom: -3rem;
+  width: 14rem;
+  height: 18.5rem;
+  color: var(--accent-on-dark);
+  opacity: 0.14;
+  stroke-width: 0.9;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: min(calc(100svh - var(--header-height) - var(--space-6)), 46rem);
+  }
+
+  .hero__media {
+    order: 2;
+    height: auto;
+  }
+
+  .hero__media::after {
+    background: linear-gradient(to right, var(--surface-dark) 0%, rgb(43 35 32 / 0.55) 18%, rgb(43 35 32 / 0) 50%);
+  }
+
+  .hero__text {
+    margin-top: 0;
+    padding: var(--space-14) var(--space-6) var(--space-14) clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .hero .btn {
+    padding-inline: var(--space-6);
+  }
+
+  .hero__flower {
+    top: -1.5rem;
+    right: auto;
+    bottom: auto;
+    left: 41%;
+    width: 13rem;
+    height: 17.3rem;
+    opacity: 0.12;
+  }
+}
+
+/* ------ Áreas de atendimento (pílulas numeradas) ------------------- */
+.areas {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8) 0;
+}
+
+.areas__label {
+  font: 500 var(--text-xs) / 1.3 var(--font-body);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.areas__label strong {
+  display: block;
+  margin-top: var(--space-1);
+  font: 600 1.6rem / 1 var(--font-title);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.areas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
 @media (min-width: 992px) {
-  #home .text {
-    text-align: left;
+  .areas {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-12);
   }
 
-  #home .lead {
-    margin-inline: 0;
-  }
-
-  #home .actions,
-  #home .trust {
-    justify-content: flex-start;
-  }
-
-  #home .media-frame {
-    order: 1;
+  .areas ul {
+    justify-content: flex-end;
   }
 }
 
 /* ------ Sobre ------------------- */
-#about .text {
-  text-align: center;
+#about .split {
+  gap: var(--space-12);
 }
 
-#about .lead {
-  margin-inline: auto;
+.about__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+
+.about__media video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.about__media .flower {
+  position: absolute;
+  left: -3.5rem;
+  bottom: -2.5rem;
+  width: 7rem;
+  height: 9.3rem;
+  opacity: 0.7;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.facts dt {
+  font: 500 var(--text-xs) / 1.3 var(--font-body);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin-top: var(--space-2);
+  font: 600 1.4rem / 1.15 var(--font-title);
+  color: var(--text);
 }
 
 @media (min-width: 992px) {
-  #about .text {
-    text-align: left;
+  #about .split {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-20);
+  }
+}
+
+/* ------ Tratamentos: lista numerada ------------------- */
+#services {
+  background: var(--surface-soft);
+}
+
+.treatments {
+  border-bottom: 1px solid var(--border);
+}
+
+.treatment {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-height) + var(--space-6));
+}
+
+.treatment__num {
+  font: 500 var(--text-sm) var(--font-body);
+  color: var(--accent-text);
+}
+
+.treatment h3 {
+  font-size: var(--text-xl);
+}
+
+.treatment p {
+  max-width: 46ch;
+}
+
+@media (min-width: 900px) {
+  .treatment {
+    grid-template-columns: 4rem 1fr 1.3fr auto;
+    align-items: baseline;
+    gap: var(--space-8);
+    padding-block: var(--space-10);
   }
 
-  #about .lead {
-    margin-inline: 0;
+  .treatment .link-arrow {
+    justify-self: end;
+  }
+}
+
+/* ------ Como agendar: três passos ------------------- */
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  counter-reset: step;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.step__num {
+  font: 500 3rem / 1 var(--font-title);
+  color: var(--accent);
+}
+
+.step h3 {
+  font-size: 1.6rem;
+}
+
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 /* ------ Depoimentos ------------------- */
 #testimonials {
+  background: var(--surface-soft);
+}
+
+/* ------ Endereços ------------------- */
+.clinics {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .clinics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.contact-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding-inline: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text);
+  transition: border-color var(--duration);
+}
+
+.contact-row a:hover {
+  border-color: var(--brand);
+}
+
+.contact-row i {
+  color: var(--accent-text);
+}
+
+/* ------ Chamada final ------------------- */
+#agendar-cta {
+  padding-top: 0;
+}
+
+.cta {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  overflow: hidden;
+  padding: clamp(2.5rem, 2rem + 4vw, 5rem);
+  border-radius: var(--radius-lg);
   background:
-    radial-gradient(50rem 30rem at 0% 100%, var(--surface-tint), transparent 60%),
-    var(--surface-soft);
+    radial-gradient(36rem 24rem at 100% 0%, rgb(176 137 74 / 0.2), transparent 70%),
+    var(--surface-dark-2);
+  color: var(--text-on-dark-muted);
+  isolation: isolate;
 }
 
-#testimonials .rating {
-  margin-top: var(--space-4);
+.cta h2 {
+  max-width: 16ch;
+  color: var(--text-on-dark);
 }
 
-/* ------ Contato ------------------- */
-#contact .lead {
-  margin-bottom: var(--space-8);
+.cta h2 em {
+  color: var(--accent-on-dark);
+}
+
+.cta .flower {
+  position: absolute;
+  z-index: -1;
+  right: clamp(-3rem, 4vw, 4rem);
+  top: 50%;
+  translate: 0 -50%;
+  width: 13rem;
+  height: 17.3rem;
+  color: var(--accent-on-dark);
+  opacity: 0.22;
+  stroke-width: 0.9;
 }
