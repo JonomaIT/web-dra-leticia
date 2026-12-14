@@ -8,6 +8,25 @@
 
 /* ------ Fontes (locais, OFL) ------------------- */
 @font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
   font-family: "DM Sans";
   font-weight: 400;
   font-display: swap;
@@ -25,65 +44,58 @@
   font-display: swap;
   src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Poppins";
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Poppins";
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2");
-}
 
 :root {
   /* ------ Paleta da marca ------------------- */
-  --brown-900: #2f2522;
+  --espresso: #2b2320; /* fundo escuro do topo e do rodapé */
+  --brown-900: #302925;
   --brown-700: #473835;
   --brown-500: #6b5750;
-  --gold-600: #946f37;
+  --gold-700: #7a5a2b; /* dourado para texto pequeno no claro (contraste AA) */
   --gold-500: #b0894a;
-  --gold-200: #e0cf9a;
-  --cream-50: #fffdf3;
-  --cream-100: #f3eec8;
-  --cream-200: #efe6c2;
-  --cream-300: #e6dab6;
-  --ink: #241b18;
-  --star: #f5b50a;
+  --gold-300: #d4b77f; /* dourado para texto no escuro */
+  --sand-50: #fbf9f5;
+  --sand-100: #f7f4ef; /* fundo principal */
+  --sand-200: #ede6da; /* faixas bege */
+  --sand-300: #ddd3c3;
+  --flower: #8a8177; /* traço da flor (decorativo) */
   --whatsapp: #1a7f45; /* verde do WhatsApp escurecido: texto branco com contraste AA */
 
   /* ------ Semânticos ------------------- */
   --text: var(--brown-700);
   --text-muted: var(--brown-500);
-  --text-on-dark: var(--cream-100);
-  --surface: var(--cream-50);
-  --surface-soft: var(--cream-100);
-  --surface-tint: var(--cream-200);
-  --surface-dark: var(--brown-900);
-  --border: var(--cream-300);
+  --text-on-dark: #f6f1e7;
+  --text-on-dark-muted: rgb(246 241 231 / 0.78);
+  --surface: var(--sand-100);
+  --surface-raised: var(--sand-50);
+  --surface-soft: var(--sand-200);
+  --surface-dark: var(--espresso);
+  --surface-dark-2: var(--brown-900);
+  --border: var(--sand-300);
+  --border-on-dark: rgb(246 241 231 / 0.18);
   --brand: var(--brown-700);
   --accent: var(--gold-500);
-  --accent-soft: var(--gold-200);
+  --accent-text: var(--gold-700);
+  --accent-on-dark: var(--gold-300);
+  --decor: var(--flower);
   --focus: var(--gold-500);
 
   /* ------ Tipografia ------------------- */
-  --font-title: "Poppins", system-ui, sans-serif;
+  --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
-  --text-xs: 0.8rem;
-  --text-sm: 0.92rem;
-  --text-md: 1rem;
+  --text-xs: 0.85rem;
+  --text-sm: 0.95rem;
+  --text-md: 1.05rem;
   --text-lg: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
-  --text-xl: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
-  --text-2xl: clamp(1.7rem, 1.1rem + 2.2vw, 2.6rem);
-  --text-3xl: clamp(2rem, 1.2rem + 3vw, 3.2rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 0.6vw, 1.9rem);
+  --text-2xl: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem);
+  --text-3xl: clamp(2.8rem, 1.6rem + 4.4vw, 4.9rem);
 
-  --leading-tight: 1.15;
+  --leading-tight: 1.04;
   --leading-normal: 1.65;
-  --tracking-tight: -0.02em;
-  --tracking-wide: 0.12em;
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.1em;
 
   /* ------ Espaços (escala de 4 px) ------------------- */
   --space-1: 0.25rem;
@@ -96,26 +108,27 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-14: 3.5rem;
-  --section-space: clamp(4rem, 2rem + 8vw, 7.5rem);
+  --space-20: 5rem;
+  --section-space: clamp(4.5rem, 2rem + 8vw, 8rem);
 
   /* ------ Forma ------------------- */
   --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgb(47 37 34 / 0.06);
-  --shadow-md: 0 10px 28px rgb(47 37 34 / 0.09);
-  --shadow-lg: 0 18px 44px rgb(47 37 34 / 0.14);
+  --shadow-sm: 0 1px 2px rgb(43 35 32 / 0.06);
+  --shadow-md: 0 12px 30px rgb(43 35 32 / 0.1);
+  --shadow-lg: 0 24px 60px rgb(43 35 32 / 0.18);
 
   /* ------ Movimento ------------------- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-fast: 150ms;
   --duration: 250ms;
-  --duration-slow: 650ms;
+  --duration-slow: 750ms;
 
   /* ------ Layout ------------------- */
-  --content-max: 1140px;
-  --header-height: 4.5rem;
-  --gutter: 1.5rem;
+  --content-max: 1240px;
+  --header-height: 5rem;
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
 }

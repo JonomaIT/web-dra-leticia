@@ -20,6 +20,7 @@ body {
   color: var(--text-muted);
   background: var(--surface);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums; /* números alinhados também na serifada (CRO, telefone) */
   overflow-x: hidden;
 }
 
@@ -51,14 +52,30 @@ h1,
 h2,
 h3 {
   font-family: var(--font-title);
+  font-weight: 500;
   color: var(--text);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+/* Subtítulos menores: traço mais encorpado para ler bem em tamanho pequeno */
+h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* A linha em itálico dá a ênfase editorial dos títulos */
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  color: var(--accent-text);
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--surface-dark);
 }
 
 :focus-visible {
@@ -162,4 +179,8 @@ summary {
     opacity: 1;
     translate: none;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }
