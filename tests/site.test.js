@@ -19,7 +19,8 @@ before(async () => {
       const body = await readFile(file)
       res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body)
     } catch {
-      res.writeHead(404).end()
+      // Como o CloudFront: a página 404.html, com status 404
+      res.writeHead(404, { 'content-type': 'text/html' }).end(await readFile(join(root, '404.html')))
     }
   })
   await new Promise((ready) => server.listen(0, '127.0.0.1', ready))
@@ -155,6 +156,24 @@ test('o logo volta ao topo e fecha o menu sem script', async () => {
     await page.click('.marca')
     await page.waitForFunction(() => scrollY === 0, null, { timeout: 3000 })
     if (width < 1024) assert.equal(await page.locator('#menu').isVisible(), false)
+    await page.close()
+  }
+})
+
+test('endereço que não existe mostra a página 404 completa e leva ao início', async () => {
+  for (const [width, height] of [[320, 740], [1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' })
+    const missing = []
+    page.on('response', (r) => { if (r.status() !== 200) missing.push(new URL(r.url()).pathname) })
+    // Numa subpasta, um caminho relativo quebraria o visual
+    await page.goto(`${url}pasta/nao-existe`, { waitUntil: 'load' })
+    assert.deepEqual(missing, ['/pasta/nao-existe'], 'só o endereço pedido responde 404')
+    assert.equal(await page.locator('h1').textContent(), 'Página não encontrada')
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(51, 44, 81)')
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    assert.ok((await page.locator('main a').boundingBox()).height >= 44)
+    await page.click('main a')
+    await page.waitForURL(url)
     await page.close()
   }
 })
