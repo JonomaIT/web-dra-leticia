@@ -2,7 +2,7 @@ name: CI
 
 # Logic lives in JonomaIT/pipelines. A static site without a build: the files in site/ are what
 # is published.
-#   pull request  app contract check
+#   pull request  app contract check and the browser test (tests/)
 #   main          deploy to production (deploy-app): the site's infrastructure, the files, an
 #                 invalidation. A customer's site, permanent: it does not depend on the lab
 #   manual        Actions → CI → Run workflow: deploy this commit; "destroy" removes the site
@@ -22,7 +22,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write # OIDC with AWS (deploy role in the production Environment)
 
 jobs:
   contract:
@@ -37,8 +36,26 @@ jobs:
       - name: App contract
         uses: JonomaIT/pipelines/.github/actions/contract-check@v2.13.5
 
+  browser:
+    name: browser test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest # brings Node and Chrome
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        working-directory: tests
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write # OIDC with AWS (deploy role in the production Environment)
     uses: JonomaIT/pipelines/.github/workflows/deploy-app.yml@v2.13.5
     with:
       environment: production

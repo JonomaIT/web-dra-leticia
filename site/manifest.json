@@ -4,8 +4,8 @@
   "description": "Cirurgiã-dentista em Fortaleza-CE: clínica geral, próteses, estética dental e cirurgias.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f4ef",
-  "theme_color": "#473835",
+  "background_color": "#332c51",
+  "theme_color": "#332c51",
   "orientation": "portrait-primary",
   "icons": [
     {
