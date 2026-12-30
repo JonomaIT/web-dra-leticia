@@ -78,7 +78,7 @@
   --accent-text: var(--gold-700);
   --accent-on-dark: var(--gold-300);
   --decor: var(--flower);
-  --focus: var(--gold-500);
+  --focus: var(--gold-700); /* contraste acima de 3:1 no claro; fundos escuros trocam por --accent-on-dark */
 
   /* ------ Tipografia ------------------- */
   --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;

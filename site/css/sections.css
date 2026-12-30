@@ -10,6 +10,7 @@
 }
 
 .hero {
+  --focus: var(--accent-on-dark);
   position: relative;
   display: grid;
   overflow: hidden;
@@ -23,7 +24,8 @@
 
 .hero__media {
   position: relative;
-  height: clamp(22rem, 95vw, 30rem);
+  /* A foto cede altura para o botão de agendar caber inteiro na primeira tela */
+  height: clamp(12rem, 100svh - 30rem, min(95vw, 30rem));
 }
 
 .hero__media img {
@@ -63,6 +65,10 @@
 .hero .lead {
   max-width: 34rem;
   color: var(--text-on-dark-muted);
+}
+
+.hero .btn {
+  padding-inline: var(--space-6);
 }
 
 .hero .actions {
@@ -112,10 +118,6 @@
   .hero__text {
     margin-top: 0;
     padding: var(--space-14) var(--space-6) var(--space-14) clamp(2.5rem, 5vw, 5rem);
-  }
-
-  .hero .btn {
-    padding-inline: var(--space-6);
   }
 
   .hero__flower {
@@ -201,7 +203,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-10);
   padding-top: var(--space-6);
@@ -354,6 +356,7 @@
 }
 
 .cta {
+  --focus: var(--accent-on-dark);
   position: relative;
   display: grid;
   justify-items: start;

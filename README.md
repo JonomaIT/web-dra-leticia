@@ -33,7 +33,9 @@ Sections use semantic tokens only (`--brand`, `--accent`, `--surface`...): chang
 
 ## Change the site
 
-Edit `site/`, open a pull request (the app contract is checked), merge: the deploy runs by itself.
+Edit `site/`, open a pull request (the app contract and the browser test are checked), merge: the deploy runs by itself.
+
+`tests/` opens the site in the installed Chrome and checks, on phone and desktop sizes, what a patient needs: the booking button on the first screen, no sideways scroll, the menu by keyboard, and content that shows without `main.js`. Run it with `cd tests && npm ci && npm test`.
 
 ## Migrated from
 

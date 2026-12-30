@@ -149,18 +149,16 @@ summary {
   white-space: nowrap;
 }
 
-/* Entrada ao rolar: só com JS ativo (classe .js no <html>). Sem JS, tudo aparece. */
-.js .reveal {
-  opacity: 0;
-  translate: 0 24px;
+/* Entrada ao rolar: o main.js marca com .is-waiting só o que está abaixo da tela. */
+.reveal {
   transition:
     opacity var(--duration-slow) var(--ease),
     translate var(--duration-slow) var(--ease);
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
+.reveal.is-waiting {
+  opacity: 0;
+  translate: 0 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,7 +173,7 @@ summary {
     transition-duration: 0.001ms !important;
   }
 
-  .js .reveal {
+  .reveal.is-waiting {
     opacity: 1;
     translate: none;
   }

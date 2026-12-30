@@ -6,12 +6,15 @@
 const header = document.querySelector('.site-header')
 const menuToggle = document.querySelector('.menu-toggle')
 const menuLinks = document.querySelectorAll('.menu a')
+// O que fica atrás do menu aberto: sai do Tab e do leitor de tela
+const behindMenu = document.querySelectorAll('main, .site-footer, .whatsapp-float')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ---- Menu do celular ---- */
 function setMenu(open) {
   header.classList.toggle('menu-open', open)
   document.body.style.overflow = open ? 'hidden' : ''
+  behindMenu.forEach((el) => (el.inert = open))
   menuToggle.setAttribute('aria-expanded', String(open))
   menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu')
   menuToggle.classList.toggle('icon-menu', !open)
@@ -55,16 +58,26 @@ window.addEventListener('scroll', () => {
 }, { passive: true })
 onScroll()
 
-/* ---- Entrada das seções ao rolar ---- */
+/* ---- Entrada das seções ao rolar ----
+   Só espera escondido o que ainda está abaixo da tela. Sem este script, tudo aparece. */
 const revealObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible')
+      entry.target.classList.remove('is-waiting')
       revealObserver.unobserve(entry.target)
     }
   }
 }, { rootMargin: '0px 0px -10% 0px' })
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
+document.querySelectorAll('.reveal').forEach((el) => {
+  if (el.getBoundingClientRect().top < window.innerHeight) return
+  el.classList.add('is-waiting')
+  revealObserver.observe(el)
+})
+
+/* ---- WhatsApp flutuante: some enquanto o botão de agendar da abertura está na tela ---- */
+const floatButton = document.querySelector('.whatsapp-float')
+new IntersectionObserver(([entry]) => floatButton.classList.toggle('is-hidden', entry.isIntersecting))
+  .observe(document.querySelector('.hero .btn--light'))
 
 /* ---- Vídeo do "Sobre": só baixa e toca quando aparece ----
    Com "reduzir animações" no sistema, não toca sozinho: aparecem os controles e a pessoa escolhe.
