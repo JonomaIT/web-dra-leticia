@@ -1,96 +1,42 @@
 # DESIGN.md: Dra. Letícia Penin
 
-Design system do site draleticiapenin.com.br. Toda página ou componente novo segue este arquivo;
-um agente que mexe na interface lê este arquivo primeiro. Os valores estão em
-`site/css/tokens.css`, que é a fonte da verdade. O guia visual completo está em
-`docs/styleguide.html`.
+Os valores ficam em `site/css/tokens.css`.
 
-## 1. Tema visual
+## Ideia
+A costura do jaleco. As cores vêm da foto da Dra. e a flor do esboço dela aparece bordada, ponto a ponto, na abertura.
 
-- Um consultório odontológico acolhedor e premium, em tons de marrom, creme e dourado, com
-  fotografia real da doutora e do consultório.
-- Claro, com muito respiro, cantos arredondados e sombras suaves.
-- Títulos em Poppins, texto em DM Sans.
-
-## 2. Cores
-
-Os componentes usam só os tokens semânticos, nunca a paleta direto.
-
+## Cores
 | Token | Valor | Uso |
 |---|---|---|
-| `--text` | `#473835` | texto principal |
-| `--text-muted` | `#6b5750` | texto secundário |
-| `--text-on-dark` | `#f3eec8` | texto sobre `--surface-dark` |
-| `--surface` | `#fffdf3` | fundo da página |
-| `--surface-soft` | `#f3eec8` | seções alternadas |
-| `--surface-tint` | `#efe6c2` | destaques |
-| `--surface-dark` | `#2f2522` | rodapé, faixas escuras |
-| `--border` | `#e6dab6` | divisórias, bordas de cards |
-| `--brand` | `#473835` | logo, títulos |
-| `--accent` / `--accent-soft` | `#b0894a` / `#e0cf9a` | detalhes dourados, foco |
-| `--whatsapp` | `#1a7f45` | botões de WhatsApp (verde escurecido para contraste AA) |
-| `--star` | `#f5b50a` | estrelas de avaliação |
+| `--jaleco` | `#332c51` | abertura, topo, rodapé. É a cor do tecido na foto (mediana) |
+| `--linha` / `--linha-suave` | `#ffffff` / `#d9d6ee` | texto sobre o jaleco |
+| `--lilas` | `#ecebf5` | seções alternadas e bolso dos tratamentos |
+| `--tinta` / `--tinta-suave` | `#221e47` / `#55517a` | texto no claro |
+| `--coral` | `#cc4822` | só o botão de agendar |
+| `--dourado` | `#e3c15c` | miolo, folhas e caule da flor; foco no escuro |
+| `--estrela` | `#f5b50a` | só as estrelas das avaliações |
 
-`theme-color` é `#473835`.
+## Letras
+Overlock 700 e 900 nos títulos, DM Sans 400 e 700 no texto. As duas têm licença OFL e ficam no próprio site.
 
-## 3. Tipografia
+## Tamanhos
+Texto em 16 px, título de seção até 36 px, título da abertura até 52 px. Conteúdo com até 68rem de largura e no máximo 60 px de respiro acima e abaixo de cada seção. A página é compacta: espaço vazio só para separar assuntos.
 
-- **Títulos:** Poppins 600/700. **Texto:** DM Sans 400/500/700. Todas locais, licença OFL, com
-  `font-display: swap`; as duas usadas na primeira tela são pré-carregadas.
-- **Escala:** `--text-xs` 0.8rem a `--text-3xl` (clamp até 3.2rem).
-- **Ritmo:** títulos com `--leading-tight` 1.15 e `--tracking-tight`; texto com
-  `--leading-normal` 1.65; eyebrows com `--tracking-wide`.
-- **Textos:** português do Brasil, em tom próximo e profissional. Números em formato brasileiro
-  ("5,0").
+## Fotos
+- Abertura: até 480 px de largura, metade do arquivo de 1080 px, para ficar nítida em tela de alta densidade. No computador ela encosta em cima e embaixo da faixa.
+- Atendimento: quadro do vídeo original em 2,86 s, somado aos vizinhos para tirar o ruído. O rosto da paciente não aparece.
+- Só recorte, cor e limpeza de ruído. Nada de aumentar ou refazer rosto com IA.
 
-## 4. Componentes
+## Avaliações do Google
+- Cartão com inicial, nome, estrelas e o texto como a pessoa escreveu. Sem foto do paciente.
+- Nota, quantidade e data da conferência aparecem juntas. Não é busca ao vivo: ao atualizar, mude os três.
+- Sem data em cada avaliação e sem `aggregateRating` nos dados para buscadores.
 
-- **Botões:** `.btn--primary` agenda pelo WhatsApp e é a ação principal; `.btn--secondary` leva
-  para âncoras do site. Têm altura mínima de 44 px e texto com verbo ("Agendar consulta").
-- **WhatsApp flutuante:** fixo no canto inferior direito, sempre com `aria-label`.
-- **Cards de serviço e depoimentos:** fundo claro, borda `--border`, cantos `--radius-md` ou
-  `--radius-lg` e sombras suaves da escala `--shadow-*`.
-- **Carrossel de depoimentos:** com setas, pontos e botão de pausar a troca automática. Para com
-  o mouse em cima ou com foco dentro, e não troca sozinho com movimento reduzido.
-- **Ícones:** a fonte IcoMoon (`icon-*`), sempre com `aria-hidden="true"`.
-
-## 5. Layout
-
-- Escala de espaço de 4 px (`--space-1` a `--space-14`), com `--section-space` fluido entre seções.
-- Conteúdo com até `--content-max` 1140px e `--gutter` 1.5rem.
-- Cabeçalho fixo de `--header-height` 4.5rem; `scroll-padding-top` igual, para âncoras e foco não
-  ficarem embaixo dele.
-
-## 6. Profundidade e movimento
-
-- Sombras `--shadow-sm`, `--shadow-md` e `--shadow-lg`, todas em marrom translúcido, nunca em preto.
-- Durações `--duration-fast` 150ms, `--duration` 250ms e `--duration-slow` 650ms (entrada das
-  seções), com `--ease`.
-- Com `prefers-reduced-motion`, tudo aparece sem animação, o vídeo não toca sozinho e o carrossel
-  não troca sozinho.
-- Tudo que se mexe por mais de 5 segundos pode ser pausado: o vídeo tem controles e o carrossel
-  tem botão de pausa.
-
-## 7. Pode e não pode
-
-Pode:
-- Fotos reais da doutora e do consultório, com `width`, `height` e `alt` descritivo.
-- `touch-action: manipulation` nos controles, `overscroll-behavior: contain` no menu do celular.
-
-Não pode:
-- Inventar depoimentos, notas, números ou fotos de banco como se fossem do consultório.
-- Usar preto puro ou cinza frio: os neutros são marrons e cremes.
-- Bloquear o zoom ou usar `<div>` clicável no lugar de `<button>` ou `<a>`.
-- Publicar dado pessoal de paciente.
-
-## 8. Responsivo
-
-- Mobile primeiro. Menu em tela cheia abaixo de 992px.
-- Alvos de toque com pelo menos 44 px. Imagens com `srcset` em WebP e JPEG de reserva.
-
-## 9. Guia de prompt
-
-> Siga o DESIGN.md: só tokens semânticos, Poppins nos títulos e DM Sans no texto, marrom, creme e
-> dourado, fotos reais, ação principal pelo WhatsApp, movimento reduzido respeitado. Depois revise
-> o resultado com as Web Interface Guidelines (vercel-labs/web-interface-guidelines) e corrija o
-> que elas apontarem.
+## Regras
+- A flor bordada aparece uma vez por página. O logo usa a versão simples.
+- O pesponto (linha tracejada) fica só no bolso dos tratamentos, que reúne as quatro áreas.
+- Títulos em frase normal, sem etiqueta acima e sem palavra em destaque.
+- Números só nos passos de agendamento, que são uma sequência.
+- O único movimento automático é a flor, cerca de 2,4 s. Com movimento reduzido, ela aparece pronta.
+- Fotos reais da Dra. Sem imagem gerada de pessoas, do consultório ou de resultados.
+- Alvos de toque com 44 px ou mais. A página funciona sem JavaScript.

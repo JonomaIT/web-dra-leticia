@@ -1,134 +1,31 @@
-/* =============================================================
-   Dra. Letícia Penin — design tokens
-   As decisões de marca num lugar só. Componentes e seções usam
-   só os tokens semânticos (--text, --surface, --accent...), nunca
-   as cores da paleta direto: trocar a marca é trocar este arquivo.
-   Guia visual: docs/styleguide.html (no repo, fora do site).
-   ============================================================= */
-
-/* ------ Fontes (locais, OFL) ------------------- */
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Sans";
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Sans";
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/dm-sans-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Sans";
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2");
-}
+/* Dra. Letícia Penin: decisões de marca. As cores saem da foto da Dra.:
+   o índigo do jaleco, o branco da linha, o coral da blusa e o dourado do painel. */
+@font-face { font-family: "Overlock"; font-weight: 700; font-display: swap; src: url("../fonts/overlock-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Overlock"; font-weight: 900; font-display: swap; src: url("../fonts/overlock-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400; font-display: swap; src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
 
 :root {
-  /* ------ Paleta da marca ------------------- */
-  --espresso: #2b2320; /* fundo escuro do topo e do rodapé */
-  --brown-900: #302925;
-  --brown-700: #473835;
-  --brown-500: #6b5750;
-  --gold-700: #7a5a2b; /* dourado para texto pequeno no claro (contraste AA) */
-  --gold-500: #b0894a;
-  --gold-300: #d4b77f; /* dourado para texto no escuro */
-  --sand-50: #fbf9f5;
-  --sand-100: #f7f4ef; /* fundo principal */
-  --sand-200: #ede6da; /* faixas bege */
-  --sand-300: #ddd3c3;
-  --flower: #8a8177; /* traço da flor (decorativo) */
-  --whatsapp: #1a7f45; /* verde do WhatsApp escurecido: texto branco com contraste AA */
+  --jaleco: #332c51;     /* cor do tecido na foto */
+  --linha: #ffffff;
+  --linha-suave: #d9d6ee; /* texto secundário sobre o jaleco */
+  --lilas: #ecebf5;
+  --tinta: #221e47;       /* texto */
+  --tinta-suave: #55517a;
+  --coral: #cc4822;       /* só no botão de agendar */
+  --coral-escuro: #a93616;
+  --estrela: #f5b50a;     /* só nas estrelas das avaliações */
+  --dourado: #e3c15c;     /* miolo e caule da flor, foco no escuro */
 
-  /* ------ Semânticos ------------------- */
-  --text: var(--brown-700);
-  --text-muted: var(--brown-500);
-  --text-on-dark: #f6f1e7;
-  --text-on-dark-muted: rgb(246 241 231 / 0.78);
-  --surface: var(--sand-100);
-  --surface-raised: var(--sand-50);
-  --surface-soft: var(--sand-200);
-  --surface-dark: var(--espresso);
-  --surface-dark-2: var(--brown-900);
-  --border: var(--sand-300);
-  --border-on-dark: rgb(246 241 231 / 0.18);
-  --brand: var(--brown-700);
-  --accent: var(--gold-500);
-  --accent-text: var(--gold-700);
-  --accent-on-dark: var(--gold-300);
-  --decor: var(--flower);
-  --focus: var(--gold-700); /* contraste acima de 3:1 no claro; fundos escuros trocam por --accent-on-dark */
+  --titulo: "Overlock", "Trebuchet MS", sans-serif;
+  --texto: "DM Sans", system-ui, sans-serif;
+  --t-h1: clamp(1.9rem, 1.05rem + 4.2vw, 2.5rem);
+  --t-h2: clamp(1.65rem, 1.5rem + 0.9vw, 2.25rem);
+  --t-h3: 1.3rem;
+  --t-guia: 1.075rem;
 
-  /* ------ Tipografia ------------------- */
-  --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-
-  --text-xs: 0.85rem;
-  --text-sm: 0.95rem;
-  --text-md: 1.05rem;
-  --text-lg: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.6vw, 1.9rem);
-  --text-2xl: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem);
-  --text-3xl: clamp(2.8rem, 1.6rem + 4.4vw, 4.9rem);
-
-  --leading-tight: 1.04;
-  --leading-normal: 1.65;
-  --tracking-tight: -0.01em;
-  --tracking-wide: 0.1em;
-
-  /* ------ Espaços (escala de 4 px) ------------------- */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-14: 3.5rem;
-  --space-20: 5rem;
-  --section-space: clamp(4.5rem, 2rem + 8vw, 8rem);
-
-  /* ------ Forma ------------------- */
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
-  --radius-pill: 999px;
-
-  --shadow-sm: 0 1px 2px rgb(43 35 32 / 0.06);
-  --shadow-md: 0 12px 30px rgb(43 35 32 / 0.1);
-  --shadow-lg: 0 24px 60px rgb(43 35 32 / 0.18);
-
-  /* ------ Movimento ------------------- */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration-fast: 150ms;
-  --duration: 250ms;
-  --duration-slow: 750ms;
-
-  /* ------ Layout ------------------- */
-  --content-max: 1240px;
-  --header-height: 5rem;
-  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --margem: clamp(1.25rem, 5vw, 5rem);
+  --secao: clamp(2.25rem, 4.5vw, 3.75rem);
+  --topo: 4rem;
+  --largura: 68rem;
 }

@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core'
 
 const root = join(import.meta.dirname, '..', 'site')
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' }
-const bookButton = '.hero a[href^="https://wa.me/"]'
+const bookButton = '.abertura a[href^="https://wa.me/"]'
 let server, browser, url
 
 before(async () => {
@@ -45,7 +45,6 @@ async function open(width, height, { blockScript = false } = {}) {
 for (const [width, height] of [[320, 740], [360, 640], [375, 667], [390, 844], [768, 1024], [1440, 900]]) {
   test(`${width}x${height}: sem rolagem lateral e botão de agendar inteiro e livre`, async () => {
     const page = await open(width, height)
-    await page.waitForFunction(() => document.querySelector('.whatsapp-float.is-hidden'))
     const m = await page.evaluate((selector) => {
       const button = document.querySelector(selector).getBoundingClientRect()
       return {
@@ -58,8 +57,13 @@ for (const [width, height] of [[320, 740], [360, 640], [375, 667], [390, 844], [
     assert.equal(m.pageWidth, width)
     assert.ok(m.bottom <= height, `o botão termina em ${m.bottom} px`)
     assert.ok(!m.covered, 'algo cobre o botão')
-    await page.locator('#services').scrollIntoViewIfNeeded()
-    await page.waitForFunction(() => !document.querySelector('.whatsapp-float.is-hidden'))
+    // No meio da página, o Agendar do topo continua à mão
+    await page.locator('#marcar').scrollIntoViewIfNeeded()
+    const top = await page.locator('.agendar--topo').evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return { top: r.top, right: r.right, free: el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) }
+    })
+    assert.ok(top.top >= 0 && top.right <= width && top.free, 'o Agendar do topo sumiu ou está coberto')
     await page.close()
   })
 }
@@ -68,43 +72,53 @@ test('menu do celular pelo teclado', async () => {
   const page = await open(320, 740)
   const focused = () => page.evaluate(() => {
     const el = document.activeElement
-    return { menu: Boolean(el.closest('#menu')), toggle: el.matches('.menu-toggle'), main: Boolean(el.closest('main')) }
+    if (el.closest('#menu')) return 'menu'
+    if (el.matches('.abre-menu')) return 'botão'
+    if (el.matches('.agendar--topo')) return 'agendar'
+    return el.closest('main') ? 'conteúdo' : `${el.tagName}.${el.className}`
   })
+  const press = async (key) => { await page.keyboard.press(key); return focused() }
 
-  await page.focus('.menu-toggle')
-  await page.keyboard.press('Tab')
-  assert.ok((await focused()).main, 'fechado: o Tab vai do botão direto para o conteúdo')
+  await page.focus('.abre-menu')
+  assert.equal(await press('Tab'), 'agendar', 'fechado: o Tab pula os links do menu')
+  assert.equal(await press('Tab'), 'conteúdo')
 
-  await page.focus('.menu-toggle')
+  await page.focus('.abre-menu')
   await page.keyboard.press('Enter')
-  for (let i = 0; i < 5; i++) {
-    await page.keyboard.press('Tab')
-    assert.ok((await focused()).menu, `aberto: o Tab ${i + 1} fica no menu`)
-  }
-  await page.keyboard.press('Tab')
-  assert.ok(!(await focused()).main, 'aberto: o Tab não chega ao conteúdo de trás')
+  for (let i = 1; i <= 7; i++) assert.equal(await press('Tab'), 'menu', `aberto: Tab ${i}`)
+  assert.equal(await press('Tab'), 'agendar')
+  assert.notEqual(await press('Tab'), 'conteúdo', 'aberto: o Tab não chega ao que está atrás')
 
-  await page.keyboard.press('Escape')
-  assert.ok((await focused()).toggle, 'o Esc fecha e devolve o foco ao botão')
+  // Para trás: do botão, o foco não vai para o logo nem para o "Pular para o conteúdo"
+  await page.focus('.abre-menu')
+  const back = await press('Shift+Tab')
+  assert.ok(!/marca|pular/.test(back), `aberto: o Shift+Tab foi para ${back}`)
 
+  await page.focus('#menu a')
+  assert.equal(await press('Escape'), 'botão', 'o Esc fecha e devolve o foco ao botão')
+  assert.equal(await press('Tab'), 'agendar', 'logo depois do Esc, o Tab não entra no menu fechado')
+
+  await page.focus('.abre-menu')
   await page.keyboard.press('Enter')
-  await page.click('#menu a[href="#contact"]')
-  assert.equal(await page.locator('main').evaluate((el) => el.inert), false, 'escolher um link libera o conteúdo')
+  await page.click('#menu a[href="#enderecos"]')
+  assert.equal(await page.locator('#menu').isVisible(), false, 'escolher um link fecha o menu')
+  assert.equal(await page.locator('[inert]').count(), 0, 'e libera o conteúdo')
   await page.close()
 })
 
-test('o conteúdo aparece sem o main.js e, com ele, ao rolar', async () => {
-  const hidden = (page) => page.$$eval('.reveal', (els) => els.filter((el) => getComputedStyle(el).opacity !== '1').length)
-
-  const withoutScript = await open(1440, 900, { blockScript: true })
-  assert.equal(await hidden(withoutScript), 0)
-  await withoutScript.close()
-
-  const page = await open(1440, 900)
-  assert.ok(await page.locator('.is-waiting').count() > 0, 'a entrada ao rolar continua ligada')
-  for (const block of await page.locator('.reveal').all()) await block.scrollIntoViewIfNeeded()
-  await page.waitForFunction(() => !document.querySelector('.is-waiting'))
+test('sem o main.js o menu abre e a flor aparece pronta', async () => {
+  const page = await open(390, 844, { blockScript: true })
+  await page.click('.abre-menu')
+  assert.ok(await page.locator('#menu a').first().isVisible())
+  assert.equal(await page.locator('.flor .base').first().evaluate((el) => getComputedStyle(el).opacity), '1')
   await page.close()
+})
+
+test('todas as imagens da página e da lista offline existem', async () => {
+  const [html, sw] = await Promise.all(['index.html', 'sw.js'].map((f) => readFile(join(root, f), 'utf8')))
+  const files = new Set([...html.matchAll(/\bimg\/[\w-]+\.\w+/g), ...sw.matchAll(/'\/([\w/.-]+\.\w+)'/g)].map((m) => m[1] ?? m[0]).filter((f) => f !== 'sw.js'))
+  assert.ok(files.size > 10)
+  for (const file of files) await readFile(join(root, file))
 })
 
 test('dados para buscadores são JSON válido, com os dois endereços', async () => {
