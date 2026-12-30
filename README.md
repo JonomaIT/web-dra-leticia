@@ -24,6 +24,7 @@ Plain HTML and CSS, no framework and nothing from third parties at runtime. The 
 | `site/css/tokens.css` | the brand: colors, type sizes, spacing, the local fonts |
 | `site/css/site.css` | the page, in the order of the sections |
 | `site/main.js` | improvements only: focus stays in the open menu, the flower is stitched once, offline copy |
+| `site/404.html` | what an address that does not exist shows, with status 404; its paths start with `/` |
 
 `design/originals/` keeps what is not published: the original photos and video.
 

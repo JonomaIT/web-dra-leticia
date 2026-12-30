@@ -157,4 +157,9 @@ a:hover { text-decoration-thickness: 2px; }
 .fim li a { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
 .legal { margin-top: 2rem; font-size: 0.95rem; color: var(--linha-suave); }
 @media (min-width: 900px) { .fim { grid-template-columns: 2fr 1fr; } }
+
+/* Página não encontrada (404.html) */
+.perdida h1 { font-size: var(--t-h1); }
+.perdida p { margin: 1rem 0 0.75rem; font-size: var(--t-guia); color: var(--linha-suave); }
+
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
