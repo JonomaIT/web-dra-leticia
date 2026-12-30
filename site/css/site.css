@@ -98,11 +98,11 @@ a:hover { text-decoration-thickness: 2px; }
 .bolso article { padding: 1.25rem 0.25rem 0.75rem; }
 .bolso article + article { border-top: 2px dashed #8f8abb; }
 .bolso p { margin: 0.4rem 0 0.25rem; max-width: 34rem; }
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (min-width: 600px) and (max-width: 1151px) {
   .bolso { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
   .bolso article:nth-child(2) { border-top: 0; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
   .bolso { grid-template-columns: 1.35fr 1fr 1fr 1fr; padding: 2rem 1.25rem; }
   .bolso article { display: flex; flex-direction: column; align-items: flex-start; padding: 0.25rem 1rem; }
   .bolso article + article { border-top: 0; border-left: 2px dashed #8f8abb; }
@@ -111,7 +111,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Sobre: no computador a foto encosta em cima e embaixo da faixa, como na abertura */
 .sobre { display: grid; gap: 1.5rem; }
-.sobre img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 45%; border-radius: 6px; }
+.sobre img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 5%; border-radius: 6px; }
 .sobre blockquote { margin: 0.75rem 0; max-width: 36rem; font-size: var(--t-guia); }
 .sobre .assina { color: var(--tinta-suave); }
 @media (min-width: 600px) {
@@ -136,6 +136,8 @@ a:hover { text-decoration-thickness: 2px; }
 .inicial { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: 50%; background: var(--jaleco); color: #fff; }
 .vozes figure .estrelas { margin: 0.7rem 0 0.4rem; width: 5rem; height: 1rem; }
 .vozes blockquote { font-size: 0.95rem; line-height: 1.5; }
+/* No celular ficam quatro; "Ver todas no Google" leva às outras */
+@media (max-width: 599px) { .vozes li:nth-child(1), .vozes li:nth-child(3) { display: none; } }
 @media (min-width: 600px) { .vozes { columns: 2; column-gap: 1rem; } }
 @media (min-width: 900px) { .vozes { columns: 3; } }
 
