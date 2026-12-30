@@ -38,7 +38,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   const url = new URL(request.url)
-  // Só o próprio site; mapas e outros domínios seguem direto. Vídeo (Range) também.
+  // Só o próprio site; mapas e outros domínios seguem direto. Pedidos parciais (Range) também.
   if (request.method !== 'GET' || url.origin !== self.location.origin || request.headers.has('range')) return
 
   event.respondWith(

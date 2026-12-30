@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test'
 import { chromium } from 'playwright-core'
 
 const root = join(import.meta.dirname, '..', 'site')
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' }
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' }
 const bookButton = '.abertura a[href^="https://wa.me/"]'
 let server, browser, url
 
@@ -106,17 +106,49 @@ test('menu do celular pelo teclado', async () => {
   await page.close()
 })
 
-test('sem o main.js o menu abre e a flor aparece pronta', async () => {
-  const page = await open(390, 844, { blockScript: true })
-  await page.click('.abre-menu')
-  assert.ok(await page.locator('#menu a').first().isVisible())
+test('girar ou ampliar a tela com o menu aberto não trava a página', async () => {
+  for (const [from, to] of [[[768, 1024], [1024, 768]], [[390, 844], [1440, 900]]]) {
+    const page = await open(...from)
+    await page.click('.abre-menu')
+    assert.equal(await page.locator('main[inert]').count(), 1)
+    await page.setViewportSize({ width: to[0], height: to[1] })
+    await page.waitForFunction(() => !document.querySelector('[inert]'), null, { timeout: 2000 })
+    assert.equal(await page.locator('#menu:popover-open').count(), 0)
+    const [logo, link] = [await page.locator('.marca').boundingBox(), await page.locator('#menu a').first().boundingBox()]
+    assert.ok(link.x >= logo.x + logo.width, 'os links ficaram sobre o logo')
+    await page.close()
+  }
+})
+
+test('sem o main.js o menu leva ao destino, por toque e teclado, e a flor aparece pronta', async () => {
+  const page = await open(320, 740, { blockScript: true })
+  assert.equal(await page.locator('#menu').isVisible(), false)
+  const reached = (id) => page.waitForFunction((id) => {
+    const r = document.getElementById(`t-${id}`).getBoundingClientRect()
+    return document.elementFromPoint(r.left + 5, r.top + r.height / 2)?.id === `t-${id}`
+  }, id, { timeout: 3000 })
+  for (const id of ['tratamentos', 'enderecos']) {
+    await page.click('.abre-menu')
+    await page.click(`#menu a[href="#${id}"]`)
+    await reached(id)
+    assert.equal(await page.locator('#menu').isVisible(), false)
+
+    await page.focus('.abre-menu')
+    await page.keyboard.press('Enter')
+    await page.locator('#menu').waitFor()
+    do await page.keyboard.press('Tab')
+    while (await page.evaluate((id) => document.activeElement.closest('#menu') && document.activeElement.hash !== `#${id}`, id))
+    assert.equal(await page.evaluate(() => document.activeElement.hash), `#${id}`)
+    await page.keyboard.press('Enter')
+    await reached(id)
+  }
   assert.equal(await page.locator('.flor .base').first().evaluate((el) => getComputedStyle(el).opacity), '1')
   await page.close()
 })
 
-test('todas as imagens da página e da lista offline existem', async () => {
-  const [html, sw] = await Promise.all(['index.html', 'sw.js'].map((f) => readFile(join(root, f), 'utf8')))
-  const files = new Set([...html.matchAll(/\bimg\/[\w-]+\.\w+/g), ...sw.matchAll(/'\/([\w/.-]+\.\w+)'/g)].map((m) => m[1] ?? m[0]).filter((f) => f !== 'sw.js'))
+test('todas as imagens da página, do sitemap e da lista offline existem', async () => {
+  const [html, sitemap, sw] = await Promise.all(['index.html', 'sitemap.xml', 'sw.js'].map((f) => readFile(join(root, f), 'utf8')))
+  const files = new Set([...(html + sitemap).matchAll(/\bimg\/[\w-]+\.\w+/g), ...sw.matchAll(/'\/([\w/.-]+\.\w+)'/g)].map((m) => m[1] ?? m[0]).filter((f) => f !== 'sw.js'))
   assert.ok(files.size > 10)
   for (const file of files) await readFile(join(root, file))
 })

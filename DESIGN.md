@@ -30,7 +30,7 @@ Texto em 16 px, título de seção até 36 px, título da abertura até 52 px. C
 ## Avaliações do Google
 - Cartão com inicial, nome, estrelas e o texto como a pessoa escreveu. Sem foto do paciente.
 - Nota, quantidade e data da conferência aparecem juntas. Não é busca ao vivo: ao atualizar, mude os três.
-- No celular aparecem quatro das seis avaliações, para a página não ficar longa.
+- Só entra avaliação vista no perfil do Google na data mostrada. São quatro, em ordem que deixa as colunas parelhas; até 899 px, três, sem a mais longa.
 - Sem data em cada avaliação e sem `aggregateRating` nos dados para buscadores.
 
 ## Regras

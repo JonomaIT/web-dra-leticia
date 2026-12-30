@@ -33,7 +33,7 @@ The Google rating and reviews are a copy of the public profile, with the date it
 
 Edit `site/`, open a pull request (the app contract and the browser test are checked), merge: the deploy runs by itself.
 
-`tests/` opens the site in the installed Chrome and checks, on phone and desktop sizes, what a patient needs: the booking button on the first screen, no sideways scroll, the menu by keyboard, a menu that opens without `main.js` and image files that exist. Run it with `cd tests && npm ci && npm test`.
+`tests/` opens the site in the installed Chrome and checks, on phone and desktop sizes, what a patient needs: the booking button on the first screen, no sideways scroll, the menu by keyboard, a menu that still works without `main.js` and image files that exist. Run it with `cd tests && npm ci && npm test`.
 
 ## Migrated from
 
