@@ -146,6 +146,19 @@ test('sem o main.js o menu leva ao destino, por toque e teclado, e a flor aparec
   await page.close()
 })
 
+test('o logo volta ao topo e fecha o menu sem script', async () => {
+  for (const width of [390, 1440]) for (const blockScript of [false, true]) {
+    const page = await open(width, 844, { blockScript })
+    await page.evaluate(() => scrollTo({ top: 2000, behavior: 'instant' }))
+    if (blockScript && width < 1024) await page.click('.abre-menu')
+    assert.ok(await page.evaluate(() => scrollY) > 1000)
+    await page.click('.marca')
+    await page.waitForFunction(() => scrollY === 0, null, { timeout: 3000 })
+    if (width < 1024) assert.equal(await page.locator('#menu').isVisible(), false)
+    await page.close()
+  }
+})
+
 test('todas as imagens da página, do sitemap e da lista offline existem', async () => {
   const [html, sitemap, sw] = await Promise.all(['index.html', 'sitemap.xml', 'sw.js'].map((f) => readFile(join(root, f), 'utf8')))
   const files = new Set([...(html + sitemap).matchAll(/\bimg\/[\w-]+\.\w+/g), ...sw.matchAll(/'\/([\w/.-]+\.\w+)'/g)].map((m) => m[1] ?? m[0]).filter((f) => f !== 'sw.js'))
